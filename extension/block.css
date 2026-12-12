@@ -1,0 +1,35 @@
+/* Active only while the extension flags the page as the home feed. */
+/* Current LinkedIn layout (late 2026) */
+html.lfb-feed [data-testid="mainFeed"],
+html.lfb-feed [componentkey*="mainFeed"],
+html.lfb-feed [componentkey^="feed-tab-host"],
+html.lfb-feed main aside[aria-label="Aside"],
+html.lfb-feed main aside[aria-label="Sidebar"],
+html.lfb-feed .scaffold-layout__sidebar,
+html.lfb-feed .scaffold-layout__aside,
+/* Older LinkedIn layouts */
+html.lfb-feed [data-finite-scroll-hotkey-context="FEED"],
+html.lfb-feed .scaffold-finite-scroll,
+html.lfb-feed .feed-shared-update-v2,
+html.lfb-feed [data-urn^="urn:li:activity"],
+html.lfb-feed [data-id^="urn:li:activity"],
+html.lfb-feed [data-view-name="feed-full-update"],
+html.lfb-feed #feed-news-module,
+html.lfb-feed .feed-new-update-pill,
+html.lfb-feed .lfb-hidden {
+  display: none !important;
+}
+.lfb-banner {
+  margin: 0 auto 24px; max-width: 560px; overflow: hidden;
+  background: #fff; border-radius: 12px; text-align: center;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+  font: 16px/1.5 -apple-system, system-ui, sans-serif; color: #3a4660;
+}
+.lfb-art svg { display: block; width: 100%; height: auto; }
+.lfb-text { padding: 22px 24px 26px; }
+.lfb-banner h2 { margin: 0 0 6px; font-size: 20px; font-weight: 600; color: #34425e; }
+.lfb-banner p { margin: 0 0 14px; color: #6b7891; }
+.lfb-banner a { color: #4a6fa5; font-weight: 600; margin: 0 10px; text-decoration: none; }
+.lfb-banner a:hover { text-decoration: underline; }
+/* With both side panes gone, centre the card on the page. */
+html.lfb-feed main section[aria-label="Primary content"] { grid-column: 1 / -1 !important; }
