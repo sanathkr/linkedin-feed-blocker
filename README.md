@@ -2,7 +2,7 @@
 
 A small Chrome extension that hides the LinkedIn home feed and shows a calm picture in its place. Messaging, notifications, your network, jobs and every other LinkedIn page keep working as normal.
 
-![Screenshot](store/screenshot-1.png)
+![Screenshot](docs/screenshot.png)
 
 ## What it does
 
@@ -19,24 +19,18 @@ The extension collects nothing, sends nothing and has no server. It stores one s
 
 ## Install
 
-**From the Chrome Web Store:** _link coming once published._
+It isn't on the Chrome Web Store, so install it from this repo:
 
-**From source:**
-
-1. Clone this repo.
-2. Open `chrome://extensions` and turn on **Developer mode**.
+1. Download it: **Code → Download ZIP** above (then unzip), or `git clone https://github.com/sanathkr/linkedin-feed-blocker`.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the `extension` folder.
+
+To update, download or `git pull` again, then click the reload icon on the extension in `chrome://extensions`.
 
 ## When LinkedIn changes its layout
 
 LinkedIn ships new page structures fairly often. The selectors live in `extension/block.css` (what to hide) and `extension/content.js` (which pages count as the feed, and where the calm card goes). If posts reappear, open an issue or a pull request with the new selector.
 
-## Packaging for the store
-
-```sh
-./scripts/package.sh   # writes dist/calm-feed-<version>.zip
-```
-
 ## License
 
-Apache License 2.0 (see [LICENSE](LICENSE)). Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.
+Apache License 2.0 (see [LICENSE](LICENSE)). Not affiliated with or endorsed by LinkedIn. It changes how LinkedIn looks in your own browser, which LinkedIn's User Agreement may not permit; use it at your own discretion. LinkedIn is a trademark of LinkedIn Corporation.
