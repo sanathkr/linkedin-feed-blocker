@@ -27,6 +27,13 @@ html.lfb-feed .lfb-hidden {
 }
 .lfb-art svg { display: block; width: 100%; height: auto; }
 .lfb-text { padding: 22px 24px 26px; }
+.lfb-stats:empty { display: none; }
+.lfb-stats { margin: -4px 0 18px; padding-bottom: 18px; border-bottom: 1px solid #ece6e2; }
+.lfb-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a96ad; }
+.lfb-timer { margin: 2px 0 4px; font-size: 56px; line-height: 1.1; font-weight: 800; color: #34425e; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lfb-timer span { margin-left: 8px; font-size: 22px; font-weight: 600; color: #6b7891; letter-spacing: 0; }
+.lfb-soon .lfb-timer { color: #a0614f; }
+.lfb-sub { font-size: 14px; color: #6b7891; }
 .lfb-banner h2 { margin: 0 0 6px; font-size: 20px; font-weight: 600; color: #34425e; }
 .lfb-banner p { margin: 0 0 14px; color: #6b7891; }
 .lfb-banner a { color: #4a6fa5; font-weight: 600; margin: 0 10px; text-decoration: none; }
