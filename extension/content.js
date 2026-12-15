@@ -29,14 +29,87 @@
     const b = document.createElement("div");
     b.className = "lfb-banner";
     b.innerHTML = '<div class="lfb-art">' + CALM_SVG + '</div>' +
-      '<div class="lfb-text"><h2>Breathe. The feed can wait.</h2><p>Go do what you came for.</p>' +
+      '<div class="lfb-text"><div class="lfb-stats" aria-live="polite"></div><h2 class="lfb-head">Breathe. The feed can wait.</h2><p class="lfb-msg">Go do what you came for.</p>' +
       '<a href="/messaging/">Messages</a><a href="/notifications/">Notifications</a>' +
       '<a href="/mynetwork/">Network</a><a href="/jobs/">Jobs</a></div>';
     host.prepend(b);
+    renderStats();
   }
 
+  // ---- Return-visit timer ----
+  // Each arrival on the feed is logged locally (chrome.storage.local, never synced
+  // or sent anywhere). Reloads within a minute count as the same visit.
+  const SAME_VISIT_MS = 60 * 1000;
+  const KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+  const TOO_SOON_MS = 4 * 60 * 60 * 1000;
+  const TOO_SOON_COPY = [
+    ["Back already?", "Nothing here has changed that can't wait until tonight. Close the tab."],
+    ["You were just here.", "This is the itch, not a reason. Go back to what you were doing."],
+    ["Same feed, fewer hours left.", "Whatever you're avoiding is still waiting. Go do that instead."],
+    ["Not yet.", "Give it four hours. If it mattered, someone would message you."],
+  ];
+  let stats = null; // { gap: ms since previous visit or null, today: visits today }
+
+  const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+
+  function recordVisit() {
+    const now = Date.now();
+    chrome.storage.local.get({ visits: [] }, ({ visits }) => {
+      visits = visits.filter(t => now - t < KEEP_MS);
+      const last = visits[visits.length - 1];
+      if (last === undefined || now - last > SAME_VISIT_MS) visits.push(now);
+      chrome.storage.local.set({ visits });
+      const n = visits.length;
+      const today0 = startOfToday();
+      stats = {
+        gap: n >= 2 ? visits[n - 1] - visits[n - 2] : null,
+        today: visits.filter(t => t >= today0).length,
+      };
+      renderStats();
+    });
+  }
+
+  function formatGap(ms) {
+    const min = Math.floor(ms / 60000);
+    if (min < 1) return ["<1", "min"];
+    if (min < 60) return [String(min), "min"];
+    const h = Math.floor(min / 60), m = min % 60;
+    if (h < 24) return m ? [h + "h " + m, "min"] : [String(h), h === 1 ? "hour" : "hours"];
+    const d = Math.floor(h / 24);
+    return [String(d), d === 1 ? "day" : "days"];
+  }
+
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
+
+  function renderStats() {
+    const el = document.querySelector(".lfb-stats");
+    if (!el || !stats) return;
+    if (stats.gap === null) {
+      el.innerHTML = '<div class="lfb-label">First visit on record</div>' +
+        '<div class="lfb-sub">Next time you\'ll see how long you stayed away.</div>';
+      return;
+    }
+    const [num, unit] = formatGap(stats.gap);
+    const soon = stats.gap < TOO_SOON_MS;
+    el.classList.toggle("lfb-soon", soon);
+    el.innerHTML = '<div class="lfb-label">Since your last visit</div>' +
+      '<div class="lfb-timer">' + num + '<span>' + unit + '</span></div>' +
+      '<div class="lfb-sub">' + ordinal(stats.today) + ' visit today.</div>';
+    // Back within 4 hours: swap the gentle copy for something that talks you out of it.
+    const [head, msg] = soon ? TOO_SOON_COPY[stats.today % TOO_SOON_COPY.length]
+                             : ["Breathe. The feed can wait.", "Go do what you came for."];
+    const h = document.querySelector(".lfb-head"), m = document.querySelector(".lfb-msg");
+    if (h) h.textContent = head;
+    if (m) m.textContent = msg;
+  }
+
+  let wasOn = false, ready = false;
   function apply() {
     const on = enabled && isFeed();
+    if (ready) { // wait for the on/off setting so a disabled extension logs nothing
+      if (on && !wasOn) recordVisit();
+      wasOn = on;
+    }
     if (ROOT.classList.contains("lfb-feed") !== on) ROOT.classList.toggle("lfb-feed", on);
     if (on) addBanner();
     else document.querySelectorAll(".lfb-banner").forEach(el => el.remove());
@@ -56,7 +129,7 @@
   window.addEventListener("popstate", schedule);
   new MutationObserver(schedule).observe(ROOT, { childList: true, subtree: true });
 
-  chrome.storage.sync.get({ enabled: true }, (v) => { enabled = v.enabled; apply(); });
+  chrome.storage.sync.get({ enabled: true }, (v) => { enabled = v.enabled; ready = true; apply(); });
   chrome.storage.onChanged.addListener((c) => { if (c.enabled) { enabled = c.enabled.newValue; apply(); } });
 
   // Hide immediately at document_start to avoid a flash of posts.

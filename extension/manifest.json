@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Calm Feed for LinkedIn",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Hides the LinkedIn home feed and shows a calm picture instead. Messages and notifications keep working.",
   "permissions": [
     "storage"

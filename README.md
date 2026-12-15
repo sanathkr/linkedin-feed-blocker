@@ -9,13 +9,14 @@ A small Chrome extension that hides the LinkedIn home feed and shows a calm pict
 - On the home feed (`/feed/`, `/feed/foryou/`, `/feed/following/` …) it hides the posts, the feed tabs and both side panes, and shows a "Breathe. The feed can wait." card with links to Messages, Notifications, Network and Jobs.
 - Links to a single post (`/feed/update/…`) still open, so posts people send you are readable.
 - The top bar, notification badges and messaging pop-up are never touched.
+- Each time you land on the feed it shows, in bold, how long it's been since your last visit and which visit of the day this is. Come back within 4 hours and the calm copy switches to a firmer nudge to leave.
 - A toolbar switch turns blocking on or off.
 
 LinkedIn is a single-page app, so the extension watches for in-page navigation and DOM changes and keeps the feed hidden as you move around.
 
 ## Privacy
 
-The extension collects nothing, sends nothing and has no server. It stores one setting (on/off) in Chrome sync storage. See [PRIVACY.md](PRIVACY.md).
+The extension collects nothing, sends nothing and has no server. It stores one setting (on/off) in Chrome sync storage, and the times you opened the feed over the last 7 days in local storage on your computer (used only for the return-visit timer). See [PRIVACY.md](PRIVACY.md).
 
 ## Install
 
